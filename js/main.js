@@ -41,6 +41,28 @@
     toastTimer = setTimeout(function () { t.classList.remove("show"); }, 3400);
   }
 
+  // Confirmação antes de ação que libera horário (cancelar/desbloquear).
+  function confirmarAcao(opcoes) {
+    return new Promise(function (resolve) {
+      var modal = $("#confirmModal");
+      $("#confirmTitulo").textContent = opcoes.titulo;
+      $("#confirmTexto").textContent = opcoes.texto;
+      $("#confirmSim").textContent = opcoes.sim;
+      modal.hidden = false;
+      function fechar(resultado) {
+        modal.hidden = true;
+        $("#confirmSim").onclick = null;
+        $("#confirmVoltar").onclick = null;
+        modal.onclick = null;
+        resolve(resultado);
+      }
+      $("#confirmSim").onclick = function () { fechar(true); };
+      $("#confirmVoltar").onclick = function () { fechar(false); };
+      modal.onclick = function (e) { if (e.target === modal) fechar(false); };
+      $("#confirmVoltar").focus();
+    });
+  }
+
   /* ---------------- camada de dados ----------------
      Com supabaseUrl/supabaseAnonKey em data.js: agenda real online
      (REST do Supabase, sem SDK). Sem config: demonstração local
@@ -930,7 +952,10 @@
             '<span class="agenda-acoes">' + lembrarBtn +
               (a.status === "agendado"
                 ? '<button type="button" class="mini-btn" data-concluir="' + a.id + '">Concluir</button>' : "") +
-              '<button type="button" class="mini-btn perigo" data-cancelar="' + a.id + '">' +
+              '<button type="button" class="mini-btn perigo" data-cancelar="' + a.id + '"' +
+                ' data-nome="' + esc(a.status === "bloqueado" ? "horário bloqueado" : (a.clienteNome || "cliente")) + '"' +
+                ' data-quando="' + esc(dataBonita(iso) + " às " + a.hora) + '"' +
+                ' data-bloqueio="' + (a.status === "bloqueado" ? "1" : "") + '">' +
                 (a.status === "bloqueado" ? "Desbloquear" : "Cancelar") + "</button>" +
             "</span></div>";
         }).join("");
@@ -983,10 +1008,21 @@
       });
       $$("[data-cancelar]", adminBody).forEach(function (b) {
         b.addEventListener("click", function () {
-          removerAgendamento(b.getAttribute("data-cancelar")).then(function () {
-            toast("Horário liberado.");
-            renderAgenda();
-          }).catch(erroAgenda);
+          var bloqueio = b.getAttribute("data-bloqueio") === "1";
+          confirmarAcao({
+            titulo: bloqueio ? "Desbloquear horário?" : "Cancelar agendamento?",
+            texto: bloqueio
+              ? "O horário de " + b.getAttribute("data-quando") + " volta a ficar livre pros clientes agendarem."
+              : "Cancelar o horário de " + b.getAttribute("data-nome") + ", " +
+                b.getAttribute("data-quando") + "? O horário volta a ficar livre pros outros clientes.",
+            sim: bloqueio ? "Sim, desbloquear" : "Sim, cancelar"
+          }).then(function (ok) {
+            if (!ok) return;
+            removerAgendamento(b.getAttribute("data-cancelar")).then(function () {
+              toast("Horário liberado.");
+              renderAgenda();
+            }).catch(erroAgenda);
+          });
         });
       });
       $("#blkBtn").addEventListener("click", function () {
