@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Gestão — JHONJHON DUZCORTE</title>
+<meta name="description" content="Gestão da barbearia JHONJHON DUZCORTE: agenda, serviços, fotos, dias especiais e relatório. Acesso só do dono.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#0A0A0A">
+<link rel="icon" href="assets/logo.jpg">
+<link rel="apple-touch-icon" href="assets/icon-192.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@400;500;600;700;800&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css?v=1">
+</head>
+<body>
+
+<!-- Tela de login (preenchida pelo js/main.js) -->
+<main id="telaLogin" class="tela-login" aria-label="Entrar na gestão"></main>
+
+<!-- App da gestão -->
+<div id="telaApp" hidden>
+  <header class="app-topo">
+    <img class="app-logo" src="assets/logo.jpg" alt="" width="44" height="44">
+    <div class="app-topo-texto">
+      <strong>JHONJHON DUZCORTE</strong>
+      <span>Gestão da barbearia</span>
+    </div>
+    <a class="mini-btn" href="https://tonyvarley.github.io/jhonjhon-duzcorte/" target="_blank" rel="noopener">Ver site</a>
+  </header>
+  <main id="appContent" class="app-conteudo"></main>
+  <footer class="app-rodape">
+    Agenda online ligada ao site público — o que o cliente marca lá, aparece aqui.
+  </footer>
+</div>
+
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+<script src="js/config.js?v=1"></script>
+<script src="js/main.js?v=1"></script>
+</body>
+</html>
