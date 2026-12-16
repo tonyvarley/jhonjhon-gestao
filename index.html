@@ -13,7 +13,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@400;500;600;700;800&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css?v=2">
+<link rel="stylesheet" href="css/style.css?v=3">
 </head>
 <body>
 
@@ -36,9 +36,20 @@
   </footer>
 </div>
 
+
+<div id="confirmModal" class="confirm-backdrop" hidden>
+  <div class="confirm-box" role="alertdialog" aria-modal="true" aria-labelledby="confirmTitulo" aria-describedby="confirmTexto">
+    <h3 id="confirmTitulo">Cancelar agendamento?</h3>
+    <p id="confirmTexto"></p>
+    <div class="confirm-acoes">
+      <button type="button" class="btn btn-outline" id="confirmVoltar">Voltar</button>
+      <button type="button" class="btn btn-perigo" id="confirmSim">Sim, cancelar</button>
+    </div>
+  </div>
+</div>
 <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
-<script src="js/config.js?v=2"></script>
-<script src="js/main.js?v=2"></script>
+<script src="js/config.js?v=3"></script>
+<script src="js/main.js?v=3"></script>
 </body>
 </html>
