@@ -166,3 +166,13 @@ body.locked{overflow:hidden}
 @media(prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}
 }
+
+/* confirmação (cancelar agendamento) */
+.confirm-backdrop{position:fixed;inset:0;z-index:300;background:rgba(0,0,0,.72);display:flex;align-items:center;justify-content:center;padding:1.2rem}
+.confirm-box{background:var(--grafite);border:1px solid var(--linha-clara);border-radius:20px;padding:1.6rem;max-width:420px;width:100%;box-shadow:0 24px 60px rgba(0,0,0,.55)}
+.confirm-box h3{font-family:var(--font-display);font-weight:400;font-size:1.5rem;text-transform:uppercase;margin-bottom:.6rem}
+.confirm-box p{color:var(--muted-claro);margin-bottom:1.4rem}
+.confirm-acoes{display:flex;gap:.7rem}
+.confirm-acoes .btn{flex:1;justify-content:center}
+.btn-perigo{background:#C62F1F;color:#fff;border:1px solid #C62F1F}
+.btn-perigo:hover{background:#a82618}
